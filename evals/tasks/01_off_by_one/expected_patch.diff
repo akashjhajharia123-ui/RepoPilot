@@ -1,0 +1,10 @@
+--- a/rangeutil.py
++++ b/rangeutil.py
+@@ -6,6 +6,6 @@
+ def inclusive_range_sum(start, end):
+     """Sum integers from start to end, inclusive."""
+     total = 0
+-    for i in range(start, end):
++    for i in range(start, end + 1):
+         total += i
+     return total

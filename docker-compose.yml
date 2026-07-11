@@ -1,0 +1,35 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: docker/backend.Dockerfile
+    ports:
+      - "8000:8000"
+    volumes:
+      - repopilot_data:/app/data
+    environment:
+      - APP_ENV=production
+      - DATABASE_URL=sqlite:////app/data/repopilot.db
+      - STORAGE_ROOT=/app/data
+      - LLM_PROVIDER=${LLM_PROVIDER:-fake}
+      - LLM_MODEL=${LLM_MODEL:-claude-sonnet-4-6}
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+      - EMBEDDING_PROVIDER=${EMBEDDING_PROVIDER:-fake}
+      - SANDBOX_BACKEND=${SANDBOX_BACKEND:-local_unsafe}
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  frontend:
+    build:
+      context: .
+      dockerfile: docker/frontend.Dockerfile
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+
+volumes:
+  repopilot_data:

@@ -1,0 +1,85 @@
+{
+  "generated_at": "2026-07-10T10:42:32.735082+00:00",
+  "task_count": 6,
+  "retrieval_hit_at_k": 1.0,
+  "relevant_file_recall": 1.0,
+  "patch_apply_rate": 1.0,
+  "validation_pass_rate": 1.0,
+  "end_to_end_resolution_rate": 1.0,
+  "average_iterations": 1.0,
+  "false_success_rate": 0.0,
+  "per_task": [
+    {
+      "task_id": "01_off_by_one",
+      "retrieval_hit": true,
+      "relevant_file_recall": 1.0,
+      "patch_applied": true,
+      "validation_passed": true,
+      "status": "SUCCEEDED",
+      "iterations": 1,
+      "confidence": "HIGH",
+      "false_success": false,
+      "error": null
+    },
+    {
+      "task_id": "02_missing_none_handling",
+      "retrieval_hit": true,
+      "relevant_file_recall": 1.0,
+      "patch_applied": true,
+      "validation_passed": true,
+      "status": "SUCCEEDED",
+      "iterations": 1,
+      "confidence": "HIGH",
+      "false_success": false,
+      "error": null
+    },
+    {
+      "task_id": "03_invalid_api_validation",
+      "retrieval_hit": true,
+      "relevant_file_recall": 1.0,
+      "patch_applied": true,
+      "validation_passed": true,
+      "status": "SUCCEEDED",
+      "iterations": 1,
+      "confidence": "HIGH",
+      "false_success": false,
+      "error": null
+    },
+    {
+      "task_id": "04_broken_import",
+      "retrieval_hit": true,
+      "relevant_file_recall": 1.0,
+      "patch_applied": true,
+      "validation_passed": true,
+      "status": "SUCCEEDED",
+      "iterations": 1,
+      "confidence": "HIGH",
+      "false_success": false,
+      "error": null
+    },
+    {
+      "task_id": "05_failing_unit_test",
+      "retrieval_hit": true,
+      "relevant_file_recall": 1.0,
+      "patch_applied": true,
+      "validation_passed": true,
+      "status": "SUCCEEDED",
+      "iterations": 1,
+      "confidence": "HIGH",
+      "false_success": false,
+      "error": null
+    },
+    {
+      "task_id": "06_multi_file_context",
+      "retrieval_hit": true,
+      "relevant_file_recall": 1.0,
+      "patch_applied": true,
+      "validation_passed": true,
+      "status": "SUCCEEDED",
+      "iterations": 1,
+      "confidence": "HIGH",
+      "false_success": false,
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "id": "06_multi_file_context",
+  "title": "apply_discount() accepts negative discount percentages",
+  "description": "apply_discount(price, percent) in pkg/service.py is supposed to reject invalid discount percentages by calling is_valid_discount(), but negative percentages like -5 are incorrectly accepted, which increases the price instead of discounting it. The validation logic itself lives in pkg/validators.py.",
+  "expected_files": ["pkg/validators.py"],
+  "validation_command": "python -m pytest -q"
+}

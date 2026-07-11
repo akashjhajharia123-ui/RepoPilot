@@ -1,0 +1,7 @@
+{
+  "id": "02_missing_none_handling",
+  "title": "format_display_name crashes with AttributeError when nickname is None",
+  "description": "format_display_name(first_name, last_name, nickname=None) calls nickname.strip() unconditionally, which raises AttributeError: 'NoneType' object has no attribute 'strip' when no nickname is given. It should fall back to '<first_name> <last_name>' when nickname is None.",
+  "expected_files": ["userprofile.py"],
+  "validation_command": "python -m pytest -q"
+}

@@ -1,0 +1,7 @@
+task_id,retrieval_hit,relevant_file_recall,patch_applied,validation_passed,status,iterations,confidence,false_success,error
+01_off_by_one,True,1.0,True,True,SUCCEEDED,1,HIGH,False,
+02_missing_none_handling,True,1.0,True,True,SUCCEEDED,1,HIGH,False,
+03_invalid_api_validation,True,1.0,True,True,SUCCEEDED,1,HIGH,False,
+04_broken_import,True,1.0,True,True,SUCCEEDED,1,HIGH,False,
+05_failing_unit_test,True,1.0,True,True,SUCCEEDED,1,HIGH,False,
+06_multi_file_context,True,1.0,True,True,SUCCEEDED,1,HIGH,False,

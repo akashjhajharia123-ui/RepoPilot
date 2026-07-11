@@ -1,0 +1,68 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install backend dependencies
+        run: |
+          pip install -e ".[dev]"
+          pip install gitpython anthropic docker
+
+      - name: Lint (ruff)
+        run: ruff check .
+
+      - name: Type check (mypy)
+        run: mypy app
+
+      - name: Run test suite
+        run: pytest -q
+
+      - name: Test Alembic migration from empty database
+        run: |
+          rm -f /tmp/ci_migration_test.db
+          DATABASE_URL=sqlite:////tmp/ci_migration_test.db alembic upgrade head
+
+      - name: Run deterministic evaluation smoke test
+        run: python scripts/run_evals.py
+
+      - name: Upload evaluation report
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-report
+          path: evals/reports/
+
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install frontend dependencies
+        working-directory: frontend
+        run: npm ci
+
+      - name: Lint frontend
+        working-directory: frontend
+        run: npx eslint src --ext .ts,.tsx
+
+      - name: Type check and build frontend
+        working-directory: frontend
+        run: npm run build

@@ -1,0 +1,7 @@
+{
+  "id": "05_failing_unit_test",
+  "title": "average([]) raises ZeroDivisionError instead of returning 0",
+  "description": "average() divides total by len(values) unconditionally. When values is an empty list this raises ZeroDivisionError. The docstring promises 0 for an empty list; the implementation should honor that.",
+  "expected_files": ["statsutil.py"],
+  "validation_command": "python -m pytest -q"
+}

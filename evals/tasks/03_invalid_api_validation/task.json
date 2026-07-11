@@ -1,0 +1,7 @@
+{
+  "id": "03_invalid_api_validation",
+  "title": "Signup endpoint accepts underage users",
+  "description": "validate_signup() checks the email format but never checks the 'age' field, so users under 13 can sign up. It should reject payloads where age < 13 with the error message 'must be at least 13 years old'.",
+  "expected_files": ["signup.py"],
+  "validation_command": "python -m pytest -q"
+}

@@ -1,0 +1,10 @@
+--- a/statsutil.py
++++ b/statsutil.py
+@@ -1,5 +1,7 @@
+ def average(values):
+     """Return the arithmetic mean of values, or 0 for an empty list."""
++    if not values:
++        return 0
+     total = 0
+     for v in values:
+         total += v

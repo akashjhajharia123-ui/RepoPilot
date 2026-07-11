@@ -1,0 +1,7 @@
+{
+  "id": "04_broken_import",
+  "title": "stringutils.py fails to import due to a typo'd module name",
+  "description": "stringutils.py imports a module called 'collectionsx' which does not exist; it should import the standard library 'collections' module. This causes ModuleNotFoundError at import time and every test in the file fails to collect.",
+  "expected_files": ["stringutils.py"],
+  "validation_command": "python -m pytest -q"
+}

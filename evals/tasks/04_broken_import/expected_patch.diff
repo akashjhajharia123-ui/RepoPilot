@@ -1,0 +1,14 @@
+--- a/stringutils.py
++++ b/stringutils.py
+@@ -1,9 +1,9 @@
+ import textwrap
+-import collectionsx  # typo: should be `collections`
++import collections
+ 
+ 
+ def word_counts(text):
+-    counter = collectionsx.Counter(text.split())
++    counter = collections.Counter(text.split())
+     return dict(counter)
+ 
+ 

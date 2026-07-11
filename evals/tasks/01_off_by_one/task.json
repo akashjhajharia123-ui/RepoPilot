@@ -1,0 +1,7 @@
+{
+  "id": "01_off_by_one",
+  "title": "inclusive_range_sum excludes the end value",
+  "description": "inclusive_range_sum(1, 5) should sum 1+2+3+4+5=15 but currently returns 10 because range(start, end) excludes 'end'. Fix rangeutil.py so the sum is inclusive of the end value.",
+  "expected_files": ["rangeutil.py"],
+  "validation_command": "python -m pytest -q"
+}

@@ -1,0 +1,8 @@
+data/
+.test_state/
+evals/reports/.run_state/
+node_modules/
+frontend/dist/
+.git/
+__pycache__/
+*.pyc
