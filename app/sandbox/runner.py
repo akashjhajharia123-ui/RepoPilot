@@ -18,8 +18,8 @@ Three implementations are provided:
 """
 from __future__ import annotations
 
-import shlex
 import os
+import shlex
 import subprocess
 import time
 from dataclasses import dataclass
